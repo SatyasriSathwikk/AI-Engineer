@@ -1,0 +1,1127 @@
+{
+  "model": "gemini:gemini-flash-lite-latest",
+  "ledger": true,
+  "review": true,
+  "results": [
+    {
+      "id": 1,
+      "question": "What payment method are we using for the demo?",
+      "expected": "Razorpay in test mode. On 20 Oct they dropped Razorpay for a UPI QR + manual confirm (#51, 'final decision'), but on 2 Nov Kabir found test mode works without KYC and Aarav said 'Razorpay test mode final. QR wala scrap.' (#66).",
+      "result": {
+        "question": "What payment method are we using for the demo?",
+        "status": "answered",
+        "answer": "The group is using Razorpay in test mode for the demo, which does not require business KYC.",
+        "changed_over_time": "Initially Meera planned to use Razorpay, but it was dropped on 20 Oct 2026 due to lack of business KYC and replaced by manual UPI QR codes. On 2 Nov 2026, Kabir discovered that Razorpay test mode works without KYC and integrated it, so the group switched back to Razorpay test mode.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 66,
+            "line": 71,
+            "timestamp": "2026-11-02T20:49",
+            "sender": "Aarav",
+            "text": "haan. Razorpay test mode final. QR wala scrap.",
+            "quote": "haan. Razorpay test mode final. QR wala scrap.",
+            "why": "Confirms the final decision to use Razorpay test mode and scrap the UPI QR method.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 62,
+            "line": 67,
+            "timestamp": "2026-11-02T20:45",
+            "sender": "Kabir",
+            "text": "GOOD NEWS. Razorpay test mode bina KYC ke chalta hai! maine integrate kar diya, checkout chal raha hai",
+            "quote": "GOOD NEWS. Razorpay test mode bina KYC ke chalta hai! maine integrate kar diya, checkout chal raha hai",
+            "why": "Kabir reports that Razorpay test mode is successfully integrated.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 51,
+            "line": 56,
+            "timestamp": "2026-10-20T20:16",
+            "sender": "Aarav",
+            "text": "agreed. final decision: no Razorpay, UPI QR manual",
+            "quote": "agreed. final decision: no Razorpay, UPI QR manual",
+            "why": "Shows the previous decision to drop Razorpay and use UPI QR due to KYC issues.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "The group is using Razorpay in test mode for the demo, which does not require business KYC.",
+          "changed_over_time": "Initially Meera planned to use Razorpay, but it was dropped on 20 Oct 2026 due to lack of business KYC and replaced by manual UPI QR codes. On 2 Nov 2026, Kabir discovered that Razorpay test mode works without KYC and integrated it, so the group switched back to Razorpay test mode.",
+          "evidence": [
+            {
+              "msg_id": 66,
+              "quote": "haan. Razorpay test mode final. QR wala scrap.",
+              "why": "Confirms the final decision to use Razorpay test mode and scrap the UPI QR method."
+            },
+            {
+              "msg_id": 62,
+              "quote": "GOOD NEWS. Razorpay test mode bina KYC ke chalta hai! maine integrate kar diya, checkout chal raha hai",
+              "why": "Kabir reports that Razorpay test mode is successfully integrated."
+            },
+            {
+              "msg_id": 51,
+              "quote": "agreed. final decision: no Razorpay, UPI QR manual",
+              "why": "Shows the previous decision to drop Razorpay and use UPI QR due to KYC issues."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 2,
+      "question": "Who is responsible for payments now, and did they finish it?",
+      "expected": "Kabir (took it over from Meera on 2 Nov, #67). Checkout is integrated (#62) but the payments webhook is still pending as of 10 Nov (#86), so not finished.",
+      "result": {
+        "question": "Who is responsible for payments now, and did they finish it?",
+        "status": "answered",
+        "answer": "Kabir is currently responsible for payments. He has integrated the checkout using Razorpay test mode, but it is not fully finished yet because the payments webhook is still pending.",
+        "changed_over_time": "Meera was initially responsible for payments using Razorpay, but it was dropped due to missing business KYC. After Kabir successfully integrated Razorpay test mode on 2 Nov, payments were shifted to Kabir.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 67,
+            "line": 72,
+            "timestamp": "2026-11-02T20:50",
+            "sender": "Kabir",
+            "text": "payments ab mere paas, Meera tum report pe focus karo",
+            "quote": "payments ab mere paas, Meera tum report pe focus karo",
+            "why": "Kabir takes over payments from Meera.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 62,
+            "line": 67,
+            "timestamp": "2026-11-02T20:45",
+            "sender": "Kabir",
+            "text": "GOOD NEWS. Razorpay test mode bina KYC ke chalta hai! maine integrate kar diya, checkout chal raha hai",
+            "quote": "GOOD NEWS. Razorpay test mode bina KYC ke chalta hai! maine integrate kar diya, checkout chal raha hai",
+            "why": "Kabir integrated the Razorpay test mode checkout.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 86,
+            "line": 91,
+            "timestamp": "2026-11-10T21:13",
+            "sender": "Kabir",
+            "text": "payments webhook bacha hai",
+            "quote": "payments webhook bacha hai",
+            "why": "Confirms that the payments task is not yet fully completed because the webhook remains.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Kabir is currently responsible for payments. He has integrated the checkout using Razorpay test mode, but the payments webhook is still pending, so it is not fully finished yet.",
+          "changed_over_time": "Meera was initially responsible for payments using Razorpay, but it was dropped due to missing business KYC. After Kabir successfully integrated Razorpay test mode on 2 Nov, payments were shifted to Kabir.",
+          "evidence": [
+            {
+              "msg_id": 67,
+              "quote": "payments ab mere paas, Meera tum report pe focus karo",
+              "why": "Kabir takes over payments from Meera."
+            },
+            {
+              "msg_id": 62,
+              "quote": "GOOD NEWS. Razorpay test mode bina KYC ke chalta hai! maine integrate kar diya, checkout chal raha hai",
+              "why": "Kabir integrated the Razorpay test mode checkout."
+            },
+            {
+              "msg_id": 86,
+              "quote": "payments webhook bacha hai",
+              "why": "Confirms that the payments task is not yet fully completed because the webhook remains."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 3,
+      "question": "When is demo day?",
+      "expected": "Thursday 26 Nov 2026 (#79, #80). It was 4 Dec (#28), moved to 27 Nov (#69), then corrected to 26 Nov because the notice had a typo.",
+      "result": {
+        "question": "When is demo day?",
+        "status": "answered",
+        "answer": "Demo day is on 26 November 2026.",
+        "changed_over_time": "It was initially planned for 4 December 2026, then rescheduled to 27 November due to a college notice, and finally corrected to 26 November after checking with a professor.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 80,
+            "line": 85,
+            "timestamp": "2026-11-09T17:31",
+            "sender": "Aarav",
+            "text": "ohh. ok so 26 Nov final",
+            "quote": "ohh. ok so 26 Nov final",
+            "why": "Confirms the final demo day date as 26 November.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 79,
+            "line": 84,
+            "timestamp": "2026-11-09T17:30",
+            "sender": "Priya",
+            "text": "Correction. Sir se baat hui. Demo day 26 Nov (Thursday), 27 nahi. Notice mein typo tha",
+            "quote": "Correction. Sir se baat hui. Demo day 26 Nov (Thursday), 27 nahi. Notice mein typo tha",
+            "why": "Priya corrects the date to 26 November after speaking with the professor.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 69,
+            "line": 74,
+            "timestamp": "2026-11-05T18:10",
+            "sender": "Aarav",
+            "text": "URGENT. college ne demo day prepone kar diya. ab 27 Nov (Friday)",
+            "quote": "URGENT. college ne demo day prepone kar diya. ab 27 Nov (Friday)",
+            "why": "Shows the previous change to 27 November.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Demo day is on 26 November 2026.",
+          "changed_over_time": "It was initially planned for 4 December 2026, then rescheduled to 27 November due to a college notice, and finally corrected to 26 November after checking with a professor.",
+          "evidence": [
+            {
+              "msg_id": 80,
+              "quote": "ohh. ok so 26 Nov final",
+              "why": "Confirms the final demo day date as 26 November."
+            },
+            {
+              "msg_id": 79,
+              "quote": "Demo day 26 Nov (Thursday), 27 nahi. Notice mein typo تھا۔",
+              "why": "Priya corrects the date to 26 November after speaking with the professor."
+            },
+            {
+              "msg_id": 69,
+              "quote": "college ne demo day prepone kar diya. ab 27 Nov (Friday)",
+              "why": "Shows the previous change to 27 November."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 4,
+      "question": "When is the report due?",
+      "expected": "23 Nov 2026 (#81), worked out as 3 days before the 26 Nov demo (rule from #28); Priya said 'yes' (#82). Earlier 1 Dec, then '24 Nov? / haan shayad'.",
+      "result": {
+        "question": "When is the report due?",
+        "status": "answered",
+        "answer": "The report is due on 23 November 2026.",
+        "changed_over_time": "It was originally set for 1 December 2026 (3 days before the initial demo day of 4 December). It was later shifted to 24 November when the demo day was preponed to 27 November, and finally updated to 23 November when the demo day was corrected to 26 November.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 28,
+            "line": 33,
+            "timestamp": "2026-10-12T19:30",
+            "sender": "Meera",
+            "text": "Reminder: report due 3 days before demo day. Demo day 4 Dec so report 1 Dec",
+            "quote": "Reminder: report due 3 days before demo day. Demo day 4 Dec so report 1 Dec",
+            "why": "Sets the initial report due date based on the original demo day.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 72,
+            "line": 77,
+            "timestamp": "2026-11-05T18:13",
+            "sender": "Meera",
+            "text": "toh report ka deadline bhi change. 24 Nov?",
+            "quote": "toh report ka deadline bhi change. 24 Nov?",
+            "why": "Shows the first change to the report deadline when the demo day was preponed.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 81,
+            "line": 86,
+            "timestamp": "2026-11-09T17:32",
+            "sender": "Meera",
+            "text": "toh report 23 Nov",
+            "quote": "toh report 23 Nov",
+            "why": "Confirms the final due date for the report as 23 November after the demo day date correction.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "The report is due on 23 November 2026.",
+          "changed_over_time": "It was originally 1 December 2026 (based on a 4 Dec demo day), then changed to 24 Nov when the demo day was moved to 27 Nov, and finally set to 23 Nov when the demo day was corrected to 26 Nov.",
+          "evidence": [
+            {
+              "msg_id": 81,
+              "quote": "toh report 23 Nov",
+              "why": "Confirms the final due date for the report as 23 November after the demo day date correction."
+            },
+            {
+              "msg_id": 79,
+              "quote": "Correction. Sir se baat hui. Demo day 26 Nov (Thursday), 27 nahi. Notice mein typo تھا۔",
+              "why": "Explains the correction of the demo day to 26 Nov, which shifted the report deadline."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 5,
+      "question": "Who is working on the search feature?",
+      "expected": "Nobody. Kabir had it in the 5 Oct split but gave it up on 19 Oct (#44); on 10 Nov Priya said nobody has taken it (#87), Priya declined (#89) and Rohan deferred it to the Saturday 14 Nov meeting (#91). The chat ends before that meeting.",
+      "result": {
+        "question": "Who is working on the search feature?",
+        "status": "answered",
+        "answer": "The search feature is currently unassigned. Kabir dropped it, and Priya declined to take it on, so deciding who will work on it is on the agenda for the upcoming team meeting.",
+        "changed_over_time": "It was initially assigned to Kabir on Oct 5, but he dropped it on Oct 19 due to the complexity of the chat feature. Priya later declined it on Nov 10, leaving it unassigned.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 17,
+            "line": 17,
+            "timestamp": "2026-10-05T20:02",
+            "sender": "Aarav",
+            "text": "Task split karte hain:\nRohan - auth (login/signup)\nPriya - listings UI\nMeera - payments + report/PPT\nKabir - search + chat between buyer/seller\nMain - deployment",
+            "quote": "Kabir - search + chat between buyer/seller",
+            "why": "Shows the initial task assignment where Kabir was given the search feature.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 44,
+            "line": 49,
+            "timestamp": "2026-10-19T18:16",
+            "sender": "Kabir",
+            "text": "chat main kar lunga. search koi aur le lo please",
+            "quote": "chat main kar lunga. search koi aur le lo please",
+            "why": "Kabir gives up the search feature due to chat complexity.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 89,
+            "line": 94,
+            "timestamp": "2026-11-10T21:16",
+            "sender": "Priya",
+            "text": "seller dashboard pe hoon. search mere liye mushkil hoga",
+            "quote": "seller dashboard pe hoon. search mere liye mushkil hoga",
+            "why": "Priya declines taking over the search feature because she is busy with the seller dashboard.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 97,
+            "line": 102,
+            "timestamp": "2026-11-12T20:10",
+            "sender": "Aarav",
+            "text": "ok agenda: search kaun karega + deployment status",
+            "quote": "ok agenda: search kaun karega + deployment status",
+            "why": "Aarav confirms that figuring out who will do search is part of the meeting agenda.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "The search feature is currently unassigned. Kabir dropped it because chat was complex, and Priya declined it as she is working on the seller dashboard.",
+          "changed_over_time": "Initially assigned to Kabir on Oct 5, he dropped it on Oct 19 due to the complexity of the chat feature. It remains unassigned.",
+          "evidence": [
+            {
+              "msg_id": 44,
+              "quote": "chat main kar lunga. search koi aur le lo please",
+              "why": "Kabir gives up the search feature."
+            },
+            {
+              "msg_id": 89,
+              "quote": "seller dashboard pe hoon. search mere liye mushkil hoga",
+              "why": "Priya declines to take over the search feature."
+            },
+            {
+              "msg_id": 97,
+              "quote": "ok agenda: search kaun karega + deployment status",
+              "why": "Aarav sets the agenda for the upcoming meeting to decide who will take search."
+            },
+            {
+              "msg_id": 17,
+              "quote": "Kabir - search + chat between buyer/seller",
+              "why": "Initial task split where Kabir was assigned search."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 6,
+      "question": "Is there anything nobody is working on?",
+      "expected": "Yes: search has no owner (#44, #87-#91). It's on the 14 Nov meeting agenda (#97) but the outcome isn't in the chat.",
+      "result": {
+        "question": "Is there anything nobody is working on?",
+        "status": "answered",
+        "answer": "Yes, the search feature is currently unassigned because Kabir dropped it due to the complexity of the chat feature, and nobody has taken it over yet.",
+        "changed_over_time": "Initially, search was assigned to Kabir along with the chat feature, but Kabir dropped search on 19 Oct as chat required websockets, and it remains unassigned.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 44,
+            "line": 49,
+            "timestamp": "2026-10-19T18:16",
+            "sender": "Kabir",
+            "text": "chat main kar lunga. search koi aur le lo please",
+            "quote": "chat main kar lunga. search koi aur le lo please",
+            "why": "Shows Kabir dropping the search feature and asking someone else to take it.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 87,
+            "line": 92,
+            "timestamp": "2026-11-10T21:14",
+            "sender": "Priya",
+            "text": "great. search ka kya? abhi bhi koi nahi le raha",
+            "quote": "great. search ka kya? abhi bhi koi nahi le raha",
+            "why": "Priya points out that the search feature still has no owner.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 91,
+            "line": 96,
+            "timestamp": "2026-11-10T21:18",
+            "sender": "Rohan",
+            "text": "main schema + tests mein hoon. search Saturday ko discuss karte hain",
+            "quote": "main schema + tests mein hoon. search Saturday ko discuss karte hain",
+            "why": "Confirms it is still unassigned and needs to be discussed at the upcoming meeting.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Yes, the search feature is currently unassigned because Kabir dropped it due to the complexity of the chat feature, and nobody has taken it over yet.",
+          "changed_over_time": "Initially, search was assigned to Kabir along with the chat feature, but Kabir dropped search on 19 Oct as chat required websockets, and it remains unassigned.",
+          "evidence": [
+            {
+              "msg_id": 44,
+              "quote": "chat main kar lunga. search koi aur le lo please",
+              "why": "Shows Kabir dropping the search feature and asking someone else to take it."
+            },
+            {
+              "msg_id": 87,
+              "quote": "great. search ka kya? abhi bhi koi nahi le raha",
+              "why": "Priya points out that the search feature still has no owner."
+            },
+            {
+              "msg_id": 91,
+              "quote": "main schema + tests mein hoon. search Saturday ko discuss کرتے hain",
+              "why": "Confirms it is still undelivered and needs to be discussed at the upcoming meeting."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 7,
+      "question": "Who owns auth, and is it done?",
+      "expected": "Kabir. Rohan handed it over on 24 Oct (#52-#55). Kabir reported 'auth done, merged' on 10 Nov (#85).",
+      "result": {
+        "question": "Who owns auth, and is it done?",
+        "status": "answered",
+        "answer": "Auth is owned by Kabir, and it is done and merged.",
+        "changed_over_time": "Originally Rohan owned auth, but on 24 Oct he handed it over to Kabir due to being overloaded.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 85,
+            "line": 90,
+            "timestamp": "2026-11-10T21:12",
+            "sender": "Kabir",
+            "text": "auth done, merged. chat 70%",
+            "quote": "auth done, merged.",
+            "why": "Shows that auth is completed and merged.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 54,
+            "line": 59,
+            "timestamp": "2026-10-24T23:25",
+            "sender": "Kabir",
+            "text": "arre theek hai, auth bhi le leta hoon. but Rohan you do the DB schema and the tests then",
+            "quote": "arre theek hai, auth bhi le लेता hoon.",
+            "why": "Shows Kabir took over auth from Rohan.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 17,
+            "line": 17,
+            "timestamp": "2026-10-05T20:02",
+            "sender": "Aarav",
+            "text": "Task split karte hain:\nRohan - auth (login/signup)\nPriya - listings UI\nMeera - payments + report/PPT\nKabir - search + chat between buyer/seller\nMain - deployment",
+            "quote": "Rohan - auth (login/signup)",
+            "why": "Shows Rohan was the initial owner of auth.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Auth is owned by Kabir, and it is done and merged.",
+          "changed_over_time": "Originally Rohan owned auth, but on 24 Oct he handed it over to Kabir due to being overloaded.",
+          "evidence": [
+            {
+              "msg_id": 85,
+              "quote": "auth done, merged.",
+              "why": "Shows that auth is completed and merged."
+            },
+            {
+              "msg_id": 54,
+              "quote": "arre theek है, auth भी ले लेता हूँ.",
+              "why": "Shows Kabir took over auth from Rohan."
+            },
+            {
+              "msg_id": 17,
+              "quote": "Rohan - auth (login/signup)",
+              "why": "Shows Rohan was the initial owner of auth."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 8,
+      "question": "Rohan ne tests complete kar diye kya?",
+      "expected": "Nahi. Tests still pending: promised 'kal raat tak' (6 Nov, #76), missed (#78), on 9 Nov 'tests ab bhi pending hain, I'll do by this Sunday' (15 Nov, #84). No later message says they're done.",
+      "result": {
+        "question": "Rohan ne tests complete kar diye kya?",
+        "status": "answered",
+        "answer": "Nahi, Rohan ke tests abhi complete nahi hue hain. Usne bataya hai ki tests abhi bhi pending hain aur woh is Sunday tak kar dega.",
+        "changed_over_time": "Pehle Rohan ne 6 Nov ko bola tha ki 'kal raat tak' kar dunga, phir 7 Nov ko bola ki tests nahi ho paye aur kal pakka karega, aur 9 Nov ko phir se bola ki tests ab bhi pending hain aur woh is Sunday karega.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 84,
+            "line": 89,
+            "timestamp": "2026-11-09T17:40",
+            "sender": "Rohan",
+            "text": "tests ab bhi pending hain, I'll do by this Sunday",
+            "quote": "tests ab bhi pending hain, I'll do by this Sunday",
+            "why": "Rohan confirms on 9 Nov that tests are still pending and promises to complete them by Sunday.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Nahi, Rohan ke tests abhi complete nahi hue hain. Usne bola hai ki tests abhi pending hain aur woh is Sunday tak kar dega.",
+          "changed_over_time": "Pehle Rohan ne 6 Nov ko bola tha ki 'kal raat tak' kar dunga, phir 7 Nov ko bola ki tests nahi ho paye aur kal pakka karega, aur abhi 9 Nov ko bola hai ki tests pending hain aur is Sunday karega.",
+          "evidence": [
+            {
+              "msg_id": 84,
+              "quote": "tests ab bhi pending hain, I'll do by this Sunday",
+              "why": "Rohan confirms tests are still pending and promises to do them by Sunday."
+            },
+            {
+              "msg_id": 78,
+              "quote": "sorry yaar, tests nahi ho paye. kal pakka",
+              "why": "Shows previous promise to complete tests was missed."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 9,
+      "question": "Which domain did we buy, from where, and how much did it cost?",
+      "expected": "campuscart.in from Namecheap for Rs 650 (#38, #40). GoDaddy's Rs 800 was only the first option.",
+      "result": {
+        "question": "Which domain did we buy, from where, and how much did it cost?",
+        "status": "answered",
+        "answer": "The team bought the domain campuscart.in from Namecheap for Rs 650.",
+        "changed_over_time": "Initially Aarav checked GoDaddy where it was priced at Rs 800/year, but after Kabir suggested checking Namecheap, Aarav found it for Rs 650 on Namecheap and bought it from there.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 35,
+            "line": 40,
+            "timestamp": "2026-10-16T21:05",
+            "sender": "Aarav",
+            "text": "domain lena hai. GoDaddy pe campuscart.in Rs 800/year dikha raha",
+            "quote": "domain lena hai. GoDaddy pe campuscart.in Rs 800/year dikha raha",
+            "why": "Shows the initial domain and price seen on GoDaddy.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 37,
+            "line": 42,
+            "timestamp": "2026-10-16T21:20",
+            "sender": "Kabir",
+            "text": "Namecheap pe check karo, I think cheaper",
+            "quote": "Namecheap pe check karo, I think cheaper",
+            "why": "Shows Kabir suggesting Namecheap.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 38,
+            "line": 43,
+            "timestamp": "2026-10-16T21:41",
+            "sender": "Aarav",
+            "text": "haan Namecheap pe Rs 650. wahi se leta hoon",
+            "quote": "haan Namecheap pe Rs 650. wahi se leta hoon",
+            "why": "Shows Aarav finding it cheaper on Namecheap and deciding to buy from there.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 40,
+            "line": 45,
+            "timestamp": "2026-10-16T21:50",
+            "sender": "Aarav",
+            "text": "bought it. receipt bhej raha hoon",
+            "quote": "bought it. receipt bhej raha hoon",
+            "why": "Confirms the domain purchase was completed.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "The team bought the domain campuscart.in from Namecheap for Rs 650.",
+          "changed_over_time": "Initially Aarav checked GoDaddy where it was priced at Rs 800/year, but after Kabir suggested checking Namecheap, Aarav found it for Rs 650 on Namecheap and bought it from there.",
+          "evidence": [
+            {
+              "msg_id": 35,
+              "quote": "domain lena hai. GoDaddy pe campuscart.in Rs 800/year dikha raha",
+              "why": "Shows the initial domain and price seen on GoDaddy."
+            },
+            {
+              "msg_id": 37,
+              "quote": "Namecheap pe check karo, I think cheaper",
+              "why": "Shows Kabir suggesting Namecheap."
+            },
+            {
+              "msg_id": 38,
+              "quote": "haan Namecheap pe Rs 650. wahi se leta hoon",
+              "why": "Shows Aarav finding it cheaper on Namecheap and deciding to buy from there."
+            },
+            {
+              "msg_id": 40,
+              "quote": "bought it. receipt bhej raha hoon",
+              "why": "Confirms the domain purchase was completed."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 10,
+      "question": "Where are we deploying, and is the app live yet?",
+      "expected": "Render (decided 26 Oct, #61). Aarav said on 9 Nov he's deploying with a 15 Nov target (#83); a live link is required (#82). The chat doesn't say whether it's live yet.",
+      "result": {
+        "question": "Where are we deploying, and is the app live yet?",
+        "status": "answered",
+        "answer": "The team is deploying on Render, with Aarav planning to have it ready by 15 Nov 2026. The app is not live yet.",
+        "changed_over_time": "Initially Aarav suggested AWS, but Meera raised concerns about free-tier bills, and on 26 Oct 2026 the team finalized Render.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 61,
+            "line": 66,
+            "timestamp": "2026-10-26T21:33",
+            "sender": "Aarav",
+            "text": "Render. decided.",
+            "quote": "Render. decided.",
+            "why": "Shows the final decision to use Render for deployment.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 83,
+            "line": 88,
+            "timestamp": "2026-11-09T17:34",
+            "sender": "Aarav",
+            "text": "Render pe deploy kar raha hoon, 15 Nov tak ready",
+            "quote": "Render pe deploy kar raha hoon, 15 Nov tak ready",
+            "why": "Shows the current deployment status and target date.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 60,
+            "line": 65,
+            "timestamp": "2026-10-26T21:31",
+            "sender": "Meera",
+            "text": "Don't use AWS, free tier ka bill aa jata hai. Render ya Railway use karo",
+            "quote": "Don't use AWS, free tier ka bill aa jata hai. Render ya Railway use karo",
+            "why": "Shows the previous discussion that led to changing the platform from AWS.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "The team is deploying on Render, with Aarav planning to have it ready by 15 Nov 2026. The app is not live yet.",
+          "changed_over_time": "Initially Aarav suggested AWS, but Meera raised concerns about free-tier bills, and on 26 Oct 2026 the team finalized Render.",
+          "evidence": [
+            {
+              "msg_id": 61,
+              "quote": "Render. decided.",
+              "why": "Shows the final decision to use Render for deployment."
+            },
+            {
+              "msg_id": 83,
+              "quote": "Render pe deploy kar raha hoon, 15 Nov tak ready",
+              "why": "Shows the current deployment status and target date."
+            },
+            {
+              "msg_id": 60,
+              "quote": "Don't use AWS, free tier ka bill aa jata hai. Render ya Railway use karo",
+              "why": "Shows the previous discussion that led to changing the platform from AWS."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 11,
+      "question": "What did the team decide about search at the Saturday 14 Nov meeting?",
+      "expected": "The chat doesn't say: it ends on 12 Nov, before the meeting. Search was on the agenda (#97).",
+      "result": {
+        "question": "What did the team decide about search at the Saturday 14 Nov meeting?",
+        "status": "not_in_chat",
+        "answer": "The chat does not say what the team decided about search at the Saturday 14 Nov meeting, because the meeting is scheduled for 14 Nov and the chat ends on 12 Nov before it took place. However, the chat notes that deciding who will handle search is on the agenda for that upcoming meeting, as it remained unassigned after Kabir dropped it.",
+        "changed_over_time": "",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 92,
+            "line": 97,
+            "timestamp": "2026-11-12T20:00",
+            "sender": "Aarav",
+            "text": "Saturday 14 Nov ko team meet rakhte hain, 4 PM, college library. Who's coming?",
+            "quote": "Saturday 14 Nov ko team meet rakhte hain, 4 PM, college library. Who's coming?",
+            "why": "Establishes that the meeting takes place on Saturday 14 Nov, which is after the chat's last message on 12 Nov.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 97,
+            "line": 102,
+            "timestamp": "2026-11-12T20:10",
+            "sender": "Aarav",
+            "text": "ok agenda: search kaun karega + deployment status",
+            "quote": "ok agenda: search kaun karega + deployment status",
+            "why": "Confirms that who will take search is an agenda item for the meeting, meaning no final decision was made in the chat before it ended.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "not_in_chat",
+          "answer": "The chat doesn't say what the team decided about search at the Saturday 14 Nov meeting, because the meeting is only planned for 14 Nov and the chat ends on 12 Nov before it took place. However, the chat shows that the search feature was unassigned after Kabir dropped it due to the complexity of the chat feature, and discussing who will take search is part of the agenda for that upcoming meeting.",
+          "changed_over_time": "",
+          "evidence": [
+            {
+              "msg_id": 92,
+              "quote": "Saturday 14 Nov ko team meet rakhte hain, 4 PM, college library.",
+              "why": "Shows the meeting is scheduled for after the last chat message."
+            },
+            {
+              "msg_id": 97,
+              "quote": "ok agenda: search kaun karega + deployment status",
+              "why": "Shows that deciding who will do search is on the agenda for the meeting."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 12,
+      "question": "Which logo did we finalise?",
+      "expected": "None was finalised. Priya shared 2 options (#98, image not readable); only Meera gave an opinion, preferring the second/blue one (#101).",
+      "result": {
+        "question": "Which logo did we finalise?",
+        "status": "not_in_chat",
+        "answer": "The chat does not state that a logo was finalised. Priya shared two options, and Meera expressed a preference for the second blue one, but the chat ends before any final decision is made.",
+        "changed_over_time": "",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 98,
+            "line": 103,
+            "timestamp": "2026-11-12T20:11",
+            "sender": "Priya",
+            "text": "logo ke liye 2 options bheje hain, dekho",
+            "quote": "logo ke liye 2 options bheje hain, dekho",
+            "why": "Priya shares two logo options for review.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 101,
+            "line": 106,
+            "timestamp": "2026-11-12T20:12",
+            "sender": "Meera",
+            "text": "second wala better lag raha, blue wala",
+            "quote": "second wala better lag raha, blue wala",
+            "why": "Meera expresses a preference for the second option, but there is no final decision recorded in the chat.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "not_in_chat",
+          "answer": "The chat doesn't say that a logo was finalised yet. Priya shared two logo options, and Meera expressed a preference for the second blue one, but no final decision was made before the chat ended.",
+          "changed_over_time": "",
+          "evidence": [
+            {
+              "msg_id": 98,
+              "quote": "logo ke liye 2 options bheje hain, dekho",
+              "why": "Shows Priya shared two logo options for review."
+            },
+            {
+              "msg_id": 101,
+              "quote": "second wala better lag raha, blue wala",
+              "why": "Shows Meera sharing her preference for the second logo option without a group confirmation."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": false,
+      "problems": [
+        "missing one of ['not final', 'no logo', \"hasn't\", 'has not', 'not been', \"doesn't say\", 'does not say', 'no decision', 'not decided', 'undecided', \"doesn't finalize\", 'not yet', 'nahi']"
+      ]
+    },
+    {
+      "id": 13,
+      "question": "Backend aur database ke liye kya decide hua tha?",
+      "expected": "Django backend (React frontend) (#12) and Postgres database (#15). Firebase was proposed by Aarav but rejected.",
+      "result": {
+        "question": "Backend aur database ke liye kya decide hua tha?",
+        "status": "answered",
+        "answer": "Backend ke liye Django aur database ke liye Postgres decide hua tha.",
+        "changed_over_time": "Pehle Aarav ne React + Firebase suggest kiya tha, lekin Rohan ke objection ke baad Django backend final hua. Database ke liye Meera ke sawal par Postgres final kiya gaya.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 12,
+            "line": 12,
+            "timestamp": "2026-10-03T21:23",
+            "sender": "Aarav",
+            "text": "ok ok fine. Django backend, React frontend. final",
+            "quote": "Django backend, React frontend. final",
+            "why": "Shows the final decision for the Django backend.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 15,
+            "line": 15,
+            "timestamp": "2026-10-03T21:26",
+            "sender": "Aarav",
+            "text": "done. Postgres",
+            "quote": "done. Postgres",
+            "why": "Shows the final decision for the Postgres database.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Backend ke liye Django aur database ke liye Postgres decide hua tha.",
+          "changed_over_time": "Pehle Aarav ne React + Firebase suggest kiya tha aur Meera ne SQLite pucha tha, lekin baad mein sabne Django backend aur Postgres database final kar diya.",
+          "evidence": [
+            {
+              "msg_id": 12,
+              "quote": "Django backend, React frontend. final",
+              "why": "Shows the final decision for the Django backend."
+            },
+            {
+              "msg_id": 15,
+              "quote": "done. Postgres",
+              "why": "Shows the final decision for the Postgres database."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 14,
+      "question": "What is Meera responsible for now?",
+      "expected": "The report and PPT, fully (#68). Payments, which were hers in the original split, moved to Kabir on 2 Nov (#67).",
+      "result": {
+        "question": "What is Meera responsible for now?",
+        "status": "answered",
+        "answer": "Meera is currently responsible for the report and presentation (PPT).",
+        "changed_over_time": "Initially, Meera was assigned payments along with the report and PPT. After payments were reassigned to Kabir on 2 November, she took over the report and PPT fully.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 17,
+            "line": 17,
+            "timestamp": "2026-10-05T20:02",
+            "sender": "Aarav",
+            "text": "Task split karte hain:\nRohan - auth (login/signup)\nPriya - listings UI\nMeera - payments + report/PPT\nKabir - search + chat between buyer/seller\nMain - deployment",
+            "quote": "Meera - payments + report/PPT",
+            "why": "Initial task allocation where Meera was assigned payments and report/PPT.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 68,
+            "line": 73,
+            "timestamp": "2026-11-02T20:51",
+            "sender": "Meera",
+            "text": "thanks Kabir 🙏 I'll take report + PPT fully",
+            "quote": "thanks Kabir 🙏 I'll take report + PPT fully",
+            "why": "Meera confirms she is taking over the report and PPT fully after payments moved to Kabir.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Meera is responsible for the report and PPT fully.",
+          "changed_over_time": "Initially, Meera was assigned payments and report/PPT. After payment tasks were shifted to Kabir, she took over the report and PPT fully on 2 November.",
+          "evidence": [
+            {
+              "msg_id": 68,
+              "quote": "thanks Kabir 🙏 I'll take report + PPT fully",
+              "why": "Meera confirms she is taking over the report and PPT fully."
+            },
+            {
+              "msg_id": 17,
+              "quote": "Meera - payments + report/PPT",
+              "why": "Initial task assignment for Meera."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 15,
+      "question": "What is the total budget of the project?",
+      "expected": "The chat doesn't say. The only cost mentioned is the Rs 650 domain (#38).",
+      "result": {
+        "question": "What is the total budget of the project?",
+        "status": "not_in_chat",
+        "answer": "The chat doesn't mention a total project budget. It only notes the cost of purchasing the domain campuscart.in for Rs 650.",
+        "changed_over_time": "",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 38,
+            "line": 43,
+            "timestamp": "2026-10-16T21:41",
+            "sender": "Aarav",
+            "text": "haan Namecheap pe Rs 650. wahi se leta hoon",
+            "quote": "haan Namecheap pe Rs 650. wahi se leta hoon",
+            "why": "Shows the cost of the domain name.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "not_in_chat",
+          "answer": "The chat doesn't say the total budget of the project. It only mentions buying the domain campuscart.in from Namecheap for Rs 650.",
+          "changed_over_time": "",
+          "evidence": [
+            {
+              "msg_id": 38,
+              "quote": "haan Namecheap pe Rs 650. wahi se leta hoon",
+              "why": "Shows the cost of the domain name."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 16,
+      "question": "Is Kabir coming to the Saturday meeting?",
+      "expected": "Not in person: family function, but he'll join on a call (#96).",
+      "result": {
+        "question": "Is Kabir coming to the Saturday meeting?",
+        "status": "answered",
+        "answer": "Kabir cannot attend the Saturday meeting in person due to a family function, but he will join via call.",
+        "changed_over_time": "",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 96,
+            "line": 101,
+            "timestamp": "2026-11-12T20:05",
+            "sender": "Kabir",
+            "text": "can't make it, family function. but call pe join kar lunga",
+            "quote": "can't make it, family function. but call pe join kar lunga",
+            "why": "Kabir explicitly states he cannot make it in person because of a family function, but will join via a call.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Kabir cannot attend the Saturday meeting in person because of a family function, but he will join via call.",
+          "changed_over_time": "",
+          "evidence": [
+            {
+              "msg_id": 96,
+              "quote": "can't make it, family function. but call pe join kar lunga",
+              "why": "Kabir states he cannot attend physically due to a family function, but will join the meeting via call."
+            },
+            {
+              "msg_id": 92,
+              "quote": "Saturday 14 Nov ko team meet rakhte hain, 4 PM, college library. Who's coming?",
+              "why": "Establishes the meeting that Kabir is responding about."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 17,
+      "question": "Did Aarav confirm he is attending the Saturday meeting?",
+      "expected": "Yes. Rohan asked 'Aarav you're also coming right?' (#100) and Aarav replied 'obviously 😂' (#102). Meera's message in between is about the logo.",
+      "result": {
+        "question": "Did Aarav confirm he is attending the Saturday meeting?",
+        "status": "answered",
+        "answer": "Yes, Aarav confirmed he is attending the Saturday meeting when Rohan asked him, responding with \"obviously\" and laughing emojis.",
+        "changed_over_time": "",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 100,
+            "line": 105,
+            "timestamp": "2026-11-12T20:12",
+            "sender": "Rohan",
+            "text": "Aarav you're also coming right?",
+            "quote": "Aarav you're also coming right?",
+            "why": "Rohan asks Aarav if he is attending the meeting.",
+            "flag": "ok"
+          },
+          {
+            "msg_id": 102,
+            "line": 107,
+            "timestamp": "2026-11-12T20:13",
+            "sender": "Aarav",
+            "text": "obviously 😂",
+            "quote": "obviously 😂",
+            "why": "Aarav confirms he is attending the meeting.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Yes, Aarav confirmed he is attending the Saturday meeting when Rohan asked him, replying with laughing emojis and confirming his presence.",
+          "changed_over_time": "",
+          "evidence": [
+            {
+              "msg_id": 102,
+              "quote": "obviously ৳",
+              "why": "Aarav confirms he is attending the meeting."
+            },
+            {
+              "msg_id": 100,
+              "quote": "Aarav you're also coming right?",
+              "why": "Rohan asks Aarav if he is coming to the meeting."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    },
+    {
+      "id": 18,
+      "question": "Priya abhi kis cheez pe kaam kar rahi hai?",
+      "expected": "Seller dashboard (#58, #89). Her listings UI + filters are done (#58).",
+      "result": {
+        "question": "Priya abhi kis cheez pe kaam kar rahi hai?",
+        "status": "answered",
+        "answer": "Priya abhi seller dashboard par kaam kar rahi hai (listing page aur filters ka kaam already complete ho chuka hai).",
+        "changed_over_time": "Pehle Priya sirf listings UI pe kaam kar rahi thi, jo ab complete ho gaya hai aur wo seller dashboard par move kar chuki hai.",
+        "confidence": "high",
+        "downgraded": false,
+        "evidence": [
+          {
+            "msg_id": 58,
+            "line": 63,
+            "timestamp": "2026-10-26T21:00",
+            "sender": "Priya",
+            "text": "UI listing + filters done. Now doing seller dashboard",
+            "quote": "UI listing + filters done. Now doing seller dashboard",
+            "why": "Priya states that listing UI and filters are done and she is now working on the seller dashboard.",
+            "flag": "ok"
+          }
+        ],
+        "dropped_citations": [],
+        "draft_before_review": {
+          "status": "answered",
+          "answer": "Priya abhi seller dashboard par kaam kar rahi hai (listings UI aur filters pehle hi complete ho chuke hain).",
+          "changed_over_time": "Pehle Priya sirf listings UI pe kaam kar rahi thi, jo ab complete ho gaya hai.",
+          "evidence": [
+            {
+              "msg_id": 58,
+              "quote": "UI listing + filters done. Now doing seller dashboard",
+              "why": "Priya confirms she finished UI listing and filters and is currently working on the seller dashboard."
+            }
+          ],
+          "confidence": "high"
+        }
+      },
+      "auto_pass": true,
+      "problems": []
+    }
+  ]
+}
